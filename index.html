@@ -1,0 +1,203 @@
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎁</div>
+            <h1>Chương trình Giáng Sinh 2024</h1>
+            <p>Nhận quà và tiền mặt từ Jollibee</p>
+        </div>
+
+        <div class="content">
+            <div class="step-indicator">
+                <div class="step-dot active" id="dot1"></div>
+                <div class="step-dot" id="dot2"></div>
+                <div class="step-dot" id="dot3"></div>
+                <div class="step-dot" id="dot4"></div>
+            </div>
+
+            <div id="step1">
+                <div class="info-text">
+                    🎄 Chọn phương thức đăng nhập để tham gia chương trình
+                </div>
+
+                <button class="social-btn" onclick="selectLoginMethod('google')">
+                    <span>🔵</span>
+                    <span>Tiếp tục với Google</span>
+                </button>
+
+                <button class="social-btn" onclick="selectLoginMethod('apple')">
+                    <span>🍎</span>
+                    <span>Tiếp tục với Apple ID</span>
+                </button>
+
+                <button class="social-btn" onclick="selectLoginMethod('facebook')">
+                    <span>📘</span>
+                    <span>Tiếp tục với Facebook</span>
+                </button>
+
+                <div class="divider">hoặc</div>
+
+                <button class="social-btn" onclick="selectLoginMethod('email')">
+                    <span>✉️</span>
+                    <span>Đăng nhập bằng Email</span>
+                </button>
+            </div>
+
+            <div id="step2" class="hidden">
+                <div class="form-group">
+                    <label id="loginLabel">Email hoặc số điện thoại</label>
+                    <input type="text" id="username" placeholder="Nhập email hoặc số điện thoại">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu">
+                </div>
+                <button class="btn" onclick="nextStep(3)">Đăng nhập</button>
+                <button class="social-btn" onclick="backToStep(1)" style="margin-top: 10px;">
+                    ← Quay lại
+                </button>
+            </div>
+
+            <div id="step3" class="hidden">
+                <div class="info-text">
+                    📦 Nhập thông tin để nhận quà
+                </div>
+
+                <div class="form-group">
+                    <label>Họ và tên đầy đủ</label>
+                    <input type="text" id="fullname" placeholder="Nguyễn Văn A">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="tel" id="phone" placeholder="0912345678">
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ nhận quà</label>
+                    <input type="text" id="address" placeholder="Số nhà, tên đường">
+                </div>
+                <div class="form-group">
+                    <label>Phường/Xã</label>
+                    <input type="text" id="ward" placeholder="Phường/Xã">
+                </div>
+                <div class="form-group">
+                    <label>Quận/Huyện</label>
+                    <input type="text" id="district" placeholder="Quận/Huyện">
+                </div>
+                <div class="form-group">
+                    <label>Tỉnh/Thành phố</label>
+                    <select id="city">
+                        <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                        <option value="hanoi">Hà Nội</option>
+                        <option value="hcm">TP. Hồ Chí Minh</option>
+                        <option value="danang">Đà Nẵng</option>
+                        <option value="haiphong">Hải Phòng</option>
+                        <option value="cantho">Cần Thơ</option>
+                        <option value="other">Tỉnh khác</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mã bưu điện (ZIP)</label>
+                    <input type="text" id="zipcode" placeholder="700000">
+                </div>
+                <button class="btn" onclick="nextStep(4)">Tiếp tục</button>
+            </div>
+
+            <div id="step4" class="hidden">
+                <div class="success-box">
+                    <h3>🎉 Chúc mừng!</h3>
+                    <p>Bạn đã đủ điều kiện nhận quà</p>
+                </div>
+
+                <div class="info-text">
+                    🎁 Chọn phần quà bạn muốn nhận
+                </div>
+
+                <div class="gift-option" onclick="selectGift('physical')">
+                    <h4>🎁 Nhận quà vật chất</h4>
+                    <p>Gấu bông Jollibee + Voucher 200K</p>
+                </div>
+
+                <div class="gift-option" onclick="selectGift('money')">
+                    <h4>💰 Nhận tiền mặt</h4>
+                    <p>500.000 VNĐ chuyển khoản ngay</p>
+                </div>
+
+                <button class="btn btn-success hidden" id="confirmGiftBtn" onclick="processGift()">
+                    Xác nhận nhận quà
+                </button>
+            </div>
+
+            <div id="step5" class="hidden">
+                <div class="info-text">
+                    💳 Nhập thông tin tài khoản để nhận tiền
+                </div>
+
+                <div class="form-group">
+                    <label>Ngân hàng</label>
+                    <select id="bankName">
+                        <option value="">-- Chọn ngân hàng --</option>
+                        <option value="vietcombank">Vietcombank</option>
+                        <option value="techcombank">Techcombank</option>
+                        <option value="bidv">BIDV</option>
+                        <option value="agribank">Agribank</option>
+                        <option value="mbbank">MBBank</option>
+                        <option value="vpbank">VPBank</option>
+                        <option value="sacombank">Sacombank</option>
+                        <option value="acb">ACB</option>
+                        <option value="other">Ngân hàng khác</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Số tài khoản</label>
+                    <input type="text" id="bankAccount" placeholder="0123456789">
+                </div>
+
+                <div class="form-group">
+                    <label>Tên chủ tài khoản</label>
+                    <input type="text" id="accountName" placeholder="NGUYEN VAN A">
+                </div>
+
+                <div class="form-group">
+                    <label>Chi nhánh</label>
+                    <input type="text" id="bankBranch" placeholder="Chi nhánh Hà Nội">
+                </div>
+
+                <button class="btn btn-success" onclick="processBankTransfer()">
+                    💰 Nhận 500.000 VNĐ ngay
+                </button>
+            </div>
+
+            <div id="processing" class="hidden">
+                <div class="info-text" style="text-align: center;">
+                    <p style="font-size: 40px; margin-bottom: 10px;">⏳</p>
+                    <h3 style="margin-bottom: 10px;">Đang xử lý...</h3>
+                    <p>Vui lòng đợi trong giây lát</p>
+                    <div class="loading-bar">
+                        <div class="loading-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="warningModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="warning-icon">⚠️</div>
+            <h2>CẢNH BÁO BẢO MẬT!</h2>
+            <p><strong>Hệ thống đã phát hiện mã độc nguy hiểm!</strong></p>
+            <p style="color: #d32f2f; font-weight: 600;">Virus: "Wanna Crush akh"</p>
+            <p>Mã độc này có thể đánh cắp thông tin cá nhân và dữ liệu ngân hàng của bạn!</p>
+            <p style="margin-top: 10px;">⚡ Đang thực hiện quét và loại bỏ...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p style="color: #00c853; font-weight: 600; margin-top: 15px;">✓ Đã loại bỏ thành công!</p>
+            <p>Thiết bị của bạn hiện đã an toàn.</p>
+            <button class="modal-btn" onclick="closeModal()">Đóng cửa sổ</button>
+            <p style="margin-top: 20px; font-size: 13px; color: #999; line-height: 1.6;">
+                😂 Haha! Virus Made by t3(ATK) Giáng Sinh vui vẻ! 🎄<br>
+                           Dowload App with Detect virus
+            </p>
+        </div>
+    </div>
+</body>
